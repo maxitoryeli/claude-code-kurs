@@ -2,6 +2,13 @@
 
 Öffnen Sie diese Datei im Browser auf Ihrem Remote-PC (github.com/maxitoryeli/claude-code-kurs, Datei BEFEHLE.md). Markieren Sie einen Block, kopieren Sie ihn und fügen Sie ihn im Terminal Ihres Codespace ein. So müssen Sie nichts abtippen.
 
+## Tag 1: Ins Kassenbuch wechseln (erst in Claude /exit eingeben)
+
+```bash
+cd /workspaces/claude-code-kurs/tag1/beispiel-kassenbuch
+claude
+```
+
 ## Tag 1: Profil schützen (im Ordner stellen-analyzer)
 
 ```bash

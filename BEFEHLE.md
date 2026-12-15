@@ -17,6 +17,12 @@ echo privat/ >> .gitignore
 cat .gitignore
 ```
 
+## Tag 1: Auftrag für den Analyzer (in Claude einfügen, nicht ins Terminal)
+
+```text
+Schreibe ein Python-Skript analyzer.py. Es liest eine Stellenanzeige als Textdatei und eine Profildatei profil.md, findet Skills über eine Stichwortliste, berechnet die Passung in Prozent und gibt Stelle, Passung, erfüllte und fehlende Skills aus. Aufruf: python analyzer.py <anzeige.txt> --profil profil.md. Mach zuerst einen kurzen Plan.
+```
+
 ## Jeden Morgen: die Morgenroutine (ab Tag 2)
 
 Vorher auf GitHub offene Pull Requests vom Vortag mergen (Pull requests, Merge pull request).
@@ -37,6 +43,21 @@ git switch main && git pull
 curl -L https://github.com/maxitoryeli/claude-code-kurs/archive/main.tar.gz | tar xz --strip-components=1 claude-code-kurs-main/tag2
 git add tag2
 git commit -m "Material Tag 2" && git push
+```
+
+## Tag 2: Vorher- und Nachher-Stand beim Umbau (im Ordner tag2/tag2-startcode)
+
+Vor dem Umbau:
+
+```bash
+for a in anzeigen/*.txt; do python analyzer.py $a --profil profil.md; done > vorher.txt
+```
+
+Nach dem Umbau:
+
+```bash
+for a in anzeigen/*.txt; do python analyzer.py $a --profil profil.md; done > nachher.txt
+diff vorher.txt nachher.txt
 ```
 
 ## Tag 3

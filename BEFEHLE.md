@@ -66,9 +66,10 @@ def test_keine_anforderungen():
 
 ## Tag 2: Vorher- und Nachher-Stand beim Umbau (im Ordner tag2/tag2-startcode)
 
-Vor dem Umbau:
+Vor dem Umbau (die erste Zeile legt das Profil an, falls es noch fehlt):
 
 ```bash
+cp -n profil_beispiel.md profil.md
 for a in anzeigen/*.txt; do python analyzer.py $a --profil profil.md; done > vorher.txt
 ```
 

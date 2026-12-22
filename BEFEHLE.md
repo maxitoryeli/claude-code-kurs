@@ -32,17 +32,17 @@ Ersetzen Sie N durch die Nummer des Kurstags. Fertige Blöcke für jeden Tag ste
 ```bash
 cd /workspaces/claude-code-kurs
 git switch main && git pull
-# Material des Tages holen (Block des Tages unten)
+# Ab Tag 4 zusätzlich das Material des Tages holen (Block des Tages unten)
 ```
 
 ## Tag 2
 
+Den Ordner `tag2` haben Sie schon in Ihrem Repository, Sie müssen nichts herunterladen. Nur den eigenen neuesten Stand holen und nachsehen:
+
 ```bash
 cd /workspaces/claude-code-kurs
 git switch main && git pull
-curl -L https://github.com/maxitoryeli/claude-code-kurs/archive/main.tar.gz | tar xz --strip-components=1 claude-code-kurs-main/tag2
-git add tag2
-git commit -m "Material Tag 2" && git push
+ls
 ```
 
 ## Tag 2: Beispieltest (Datei tests/test_demo.py in tag3/startstand-tag3)
@@ -66,9 +66,10 @@ def test_keine_anforderungen():
 
 ## Tag 2: Vorher- und Nachher-Stand beim Umbau (im Ordner tag2/tag2-startcode)
 
-Vor dem Umbau (die erste Zeile legt das Profil an, falls es noch fehlt):
+Vor dem Umbau (die erste Zeile wechselt in den Ordner, die zweite legt das Profil an, falls es noch fehlt):
 
 ```bash
+cd /workspaces/claude-code-kurs/tag2/tag2-startcode
 cp -n profil_beispiel.md profil.md
 for a in anzeigen/*.txt; do python analyzer.py $a --profil profil.md; done > vorher.txt
 ```
@@ -82,12 +83,12 @@ diff vorher.txt nachher.txt
 
 ## Tag 3
 
+Den Ordner `tag3` haben Sie schon in Ihrem Repository, Sie müssen nichts herunterladen. Nur den eigenen neuesten Stand holen und nachsehen:
+
 ```bash
 cd /workspaces/claude-code-kurs
 git switch main && git pull
-curl -L https://github.com/maxitoryeli/claude-code-kurs/archive/main.tar.gz | tar xz --strip-components=1 claude-code-kurs-main/tag3
-git add tag3
-git commit -m "Material Tag 3" && git push
+ls
 ```
 
 ## Tag 4

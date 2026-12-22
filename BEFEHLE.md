@@ -73,10 +73,19 @@ Zwei Zettel schreiben (im Terminal):
 cd /workspaces/claude-code-kurs/tag2/tag2-startcode
 ```
 ```bash
-echo "Beende jede Antwort mit dem Wort Servus." >> ~/.claude/CLAUDE.md
+echo -e "\nBeende jede Antwort mit dem Wort Servus." >> ~/.claude/CLAUDE.md
 ```
 ```bash
 echo "Beginne jede Antwort mit dem Wort Moin." > CLAUDE.local.md
+```
+
+Den Klebezettel vor dem Hochladen schützen und prüfen (es muss `CLAUDE.local.md` erscheinen):
+
+```bash
+echo -e "\nCLAUDE.local.md" >> .gitignore
+```
+```bash
+git check-ignore CLAUDE.local.md
 ```
 
 Dann `claude` starten, fragen: `Was ist 2 plus 2?`, danach `/exit`.
@@ -96,6 +105,9 @@ sed -i '/Servus/d' ~/.claude/CLAUDE.md
 ```
 ```bash
 rm /workspaces/claude-code-kurs/tag2/tag2-startcode/CLAUDE.local.md
+```
+```bash
+cat ~/.claude/CLAUDE.md
 ```
 
 ## Tag 2: Beispieltest (Datei tests/test_demo.py in tag3/startstand-tag3)

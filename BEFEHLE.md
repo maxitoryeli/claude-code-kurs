@@ -189,6 +189,159 @@ git switch main && git pull
 ls
 ```
 
+## Tag 3: In den Analyzer-Ordner und Claude starten
+
+```bash
+cd /workspaces/claude-code-kurs/tag2/tag2-startcode
+claude
+```
+
+Nur wer gestern nicht fertig wurde, nimmt diesen Ordner:
+
+```bash
+cd /workspaces/claude-code-kurs/tag3/startstand-tag3
+cp profil_beispiel.md profil.md
+claude
+```
+
+## Tag 3: Plan Mode üben (in Claude)
+
+Zuerst Shift und Tab, bis unten `plan mode on` steht.
+
+```text
+Der Analyzer soll zusätzlich anzeigen, welcher fehlende Skill in allen Anzeigen am häufigsten gefordert wird. Erstelle einen Plan.
+```
+
+```text
+Was passiert, wenn zwei Skills gleich oft fehlen?
+```
+
+## Tag 3: Der eigene Befehl /tests (im Terminal, nicht in Claude)
+
+```bash
+mkdir -p .claude/commands
+echo "Führe python -m pytest -q aus und fasse rote Tests in zwei Sätzen zusammen." > .claude/commands/tests.md
+claude
+```
+
+In Claude:
+
+```text
+/tests
+```
+
+```text
+Ergänze oben in .claude/commands/tests.md eine Beschreibung: Startet die Tests und erklärt Fehler kurz.
+```
+
+## Tag 3: Ein Verbot in settings.json testen (im Terminal)
+
+```bash
+mkdir -p .claude
+echo '{"permissions": {"deny": ["Read(./profil.md)"]}}' > .claude/settings.json
+claude
+```
+
+In Claude:
+
+```text
+Lies profil.md.
+```
+
+Danach das Verbot wieder entfernen (in Claude `/exit`, dann im Terminal):
+
+```bash
+rm .claude/settings.json
+claude
+```
+
+## Tag 3: Muss und Kann unterscheiden
+
+In Claude, im Plan Mode:
+
+```text
+Skills in Zeilen mit „Wünschenswert“ oder „Von Vorteil“ sollen als Kann-Anforderung zählen. Die Passung soll nur über Muss-Anforderungen berechnet werden. Plane die Änderung mit Tests.
+```
+
+```text
+Was passiert, wenn eine Anzeige gar keine Muss-Anforderungen hat?
+```
+
+Selbst prüfen, im Terminal. Richtig sind 67 % für Leipzig und 43 % für München:
+
+```bash
+python analyzer.py anzeigen/01_python_entwickler_leipzig.txt --profil profil_beispiel.md
+python analyzer.py anzeigen/02_devops_muenchen.txt --profil profil_beispiel.md
+```
+
+## Tag 3: Die Befehle /analysiere und /vergleiche (in Claude)
+
+Nach jedem neuen Befehl Claude einmal neu starten.
+
+```text
+Lege .claude/commands/analysiere.md an. Der Befehl führt python analyzer.py mit dem übergebenen Pfad und profil.md aus und fasst zusammen: Passung bei Muss-Anforderungen, die zwei wichtigsten Lücken und einen Satz fürs Anschreiben.
+```
+
+```text
+/analysiere anzeigen/02_devops_muenchen.txt
+```
+
+```text
+Lege .claude/commands/vergleiche.md an. Der Befehl bekommt zwei Pfade zu Anzeigen, führt python analyzer.py für beide mit profil.md aus und zeigt eine kleine Tabelle: Passung, fehlende Muss-Skills. Am Ende ein Satz, welche Stelle besser passt und warum.
+```
+
+```text
+/vergleiche anzeigen/01_python_entwickler_leipzig.txt anzeigen/02_devops_muenchen.txt
+```
+
+## Tag 3: Issues abarbeiten (in Claude)
+
+```text
+Lege die vier Issues aus /workspaces/claude-code-kurs/tag3/issues.md in meinem GitHub-Repository an.
+```
+
+```text
+Lege einen Branch an, committe die Muss-Kann-Änderung und die Befehle in .claude/commands und erstelle einen Pull Request, der das Issue Muss- und Kann-Anforderungen schließt.
+```
+
+Nach jedem Pull Request auf GitHub ansehen, mergen, dann:
+
+```text
+Wechsle auf main und hole den neuesten Stand.
+```
+
+Vor jedem neuen Issue `/clear`, dann:
+
+```text
+Arbeite das Issue Verständliche Meldung, wenn eine Datei fehlt ab: neuer Branch, erst Plan, dann Code, Tests, Pull Request mit Closes und der Issue-Nummer.
+```
+
+```text
+Arbeite das Issue Ausgabe als Tabelle ab: neuer Branch, erst Plan, dann Code, Tests, Pull Request mit Closes und der Issue-Nummer.
+```
+
+```text
+Arbeite das Issue Mehrere Anzeigen auf einmal ab: neuer Branch, erst Plan, dann Code, Tests, Pull Request mit Closes und der Issue-Nummer.
+```
+
+## Tag 3: Echte Stellenanzeigen im Team (in Claude)
+
+```text
+Lege einen Ordner privat an und schließe ihn in der .gitignore aus.
+```
+
+```text
+Werte alle Anzeigen im Ordner privat mit dem Analyzer aus und erstelle eine Rangliste. Welche Skills werden am häufigsten verlangt?
+```
+
+## Tag 3: Projektidee aufschreiben (im Terminal)
+
+```bash
+cd /workspaces/claude-code-kurs
+mkdir -p notizen
+code notizen/projektidee.md
+```
+
 ## Tag 4
 
 ```bash

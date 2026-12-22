@@ -79,6 +79,15 @@ echo -e "\nBeende jede Antwort mit dem Wort Servus." >> ~/.claude/CLAUDE.md
 echo "Beginne jede Antwort mit dem Wort Moin." > CLAUDE.local.md
 ```
 
+Nachsehen, ob beide Zettel da sind:
+
+```bash
+cat ~/.claude/CLAUDE.md
+```
+```bash
+cat CLAUDE.local.md
+```
+
 Den Klebezettel vor dem Hochladen schützen und prüfen (es muss `CLAUDE.local.md` erscheinen):
 
 ```bash
@@ -88,7 +97,7 @@ echo -e "\nCLAUDE.local.md" >> .gitignore
 git check-ignore CLAUDE.local.md
 ```
 
-Dann `claude` starten, fragen: `Was ist 2 plus 2?`, danach `/exit`.
+Dann `claude` starten, fragen: `Was ist 2 plus 2?`, dann `/memory` ansehen (mit Esc schließen), danach `/exit`.
 
 Dasselbe im Kassenbuch:
 
@@ -96,7 +105,7 @@ Dasselbe im Kassenbuch:
 cd /workspaces/claude-code-kurs/tag1/beispiel-kassenbuch
 ```
 
-Wieder `claude`, dieselbe Frage, danach `/exit`.
+Wieder `claude`, dieselbe Frage, wieder `/memory`, danach `/exit`.
 
 Aufräumen (im Terminal):
 

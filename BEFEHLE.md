@@ -45,6 +45,24 @@ git switch main && git pull
 ls
 ```
 
+## Tag 2: Die drei CLAUDE.md Dateien anzeigen und öffnen
+
+Im Terminal, nicht in Claude. Zuerst in den Projektordner gehen:
+
+```bash
+cd /workspaces/claude-code-kurs/tag2/tag2-startcode
+```
+
+`cat` zeigt den Inhalt an, `code` öffnet die Datei zum Schreiben (speichern mit Strg + S, dabei wird sie angelegt, falls es sie noch nicht gibt).
+
+| | Anzeigen | Öffnen oder anlegen |
+|---|---|---|
+| Projekt | `cat CLAUDE.md` | `code CLAUDE.md` |
+| Benutzer | `cat ~/.claude/CLAUDE.md` | `code ~/.claude/CLAUDE.md` |
+| Lokal | `cat CLAUDE.local.md` | `code CLAUDE.local.md` |
+
+In Claude zeigt `/memory` alle Dateien auf einen Blick.
+
 ## Tag 2: Testen, welche CLAUDE.md wo wirkt
 
 Jede Zeile einzeln eingeben, nach jeder Enter.

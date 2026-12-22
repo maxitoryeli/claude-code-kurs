@@ -164,7 +164,7 @@ sed -i 's/\x1b\][^\x07]*\x07//g' vorher.txt nachher.txt
 diff vorher.txt nachher.txt
 ```
 
- Nach dem Merge den neuen Stand holen und aufräumen:
+Nach dem Merge den neuen Stand holen und aufräumen:
 
 ```bash
 git switch main && git pull

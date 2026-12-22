@@ -1,6 +1,6 @@
 # Befehle zum Kopieren
 
-Öffnen Sie diese Datei im Browser auf Ihrem Remote-PC (github.com/maxitoryeli/claude-code-kurs, Datei BEFEHLE.md). Markieren Sie einen Block, kopieren Sie ihn und fügen Sie ihn im Terminal Ihres Codespace ein. So müssen Sie nichts abtippen.
+Öffnet diese Datei im Browser auf eurem Remote-PC (github.com/maxitoryeli/claude-code-kurs, Datei BEFEHLE.md). Markiert einen Block, kopiert ihn und fügt ihn im Terminal eures Codespace ein. So müsst ihr nichts abtippen.
 
 ## Tag 1: Ins Kassenbuch wechseln (erst in Claude /exit eingeben)
 
@@ -27,7 +27,7 @@ Schreibe ein Python-Skript analyzer.py. Es liest eine Stellenanzeige als Textdat
 
 Vorher auf GitHub offene Pull Requests vom Vortag mergen (Pull requests, Merge pull request).
 
-Ersetzen Sie N durch die Nummer des Kurstags. Fertige Blöcke für jeden Tag stehen weiter unten.
+Fertige Blöcke für jeden Tag stehen weiter unten.
 
 ```bash
 cd /workspaces/claude-code-kurs
@@ -37,7 +37,7 @@ git switch main && git pull
 
 ## Tag 2
 
-Den Ordner `tag2` haben Sie schon in Ihrem Repository, Sie müssen nichts herunterladen. Nur den eigenen neuesten Stand holen und nachsehen:
+Den Ordner `tag2` habt ihr schon in eurem Repository, ihr müsst nichts herunterladen. Nur den eigenen neuesten Stand holen und nachsehen:
 
 ```bash
 cd /workspaces/claude-code-kurs
@@ -83,7 +83,7 @@ diff vorher.txt nachher.txt
 
 ## Tag 3
 
-Den Ordner `tag3` haben Sie schon in Ihrem Repository, Sie müssen nichts herunterladen. Nur den eigenen neuesten Stand holen und nachsehen:
+Den Ordner `tag3` habt ihr schon in eurem Repository, ihr müsst nichts herunterladen. Nur den eigenen neuesten Stand holen und nachsehen:
 
 ```bash
 cd /workspaces/claude-code-kurs

@@ -1,6 +1,6 @@
 # Issues für den Stellenanzeigen-Analyzer
 
-Diese vier Issues legen Sie in Ihrem GitHub-Repo an (oder lassen Claude sie mit `gh issue create` anlegen).
+Diese vier Issues legt ihr in eurem GitHub-Repo an (oder lasst Claude sie mit `gh issue create` anlegen).
 
 ## 1. Muss- und Kann-Anforderungen unterscheiden
 Anzeigen schreiben oft „Wünschenswert:“ oder „Von Vorteil:“. Skills in solchen Zeilen sollen als Kann-Anforderung zählen. Die Passung in Prozent soll nur über die Muss-Anforderungen berechnet werden. Kann-Anforderungen werden getrennt ausgegeben.

@@ -1,6 +1,6 @@
 # Claude-Code-Kurs (alfatraining)
 
-Diese Umgebung läuft komplett im Browser. Auf Ihrem Rechner müssen Sie nichts installieren.
+Diese Umgebung läuft komplett im Browser. Auf eurem Rechner müsst ihr nichts installieren.
 
 ## Start
 

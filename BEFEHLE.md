@@ -45,6 +45,41 @@ git switch main && git pull
 ls
 ```
 
+## Tag 2: Testen, welche CLAUDE.md wo wirkt
+
+Jede Zeile einzeln eingeben, nach jeder Enter.
+
+Zwei Zettel schreiben (im Terminal):
+
+```bash
+cd /workspaces/claude-code-kurs/tag2/tag2-startcode
+```
+```bash
+echo "Beende jede Antwort mit dem Wort Servus." >> ~/.claude/CLAUDE.md
+```
+```bash
+echo "Beginne jede Antwort mit dem Wort Moin." > CLAUDE.local.md
+```
+
+Dann `claude` starten, fragen: `Was ist 2 plus 2?`, danach `/exit`.
+
+Dasselbe im Kassenbuch:
+
+```bash
+cd /workspaces/claude-code-kurs/tag1/beispiel-kassenbuch
+```
+
+Wieder `claude`, dieselbe Frage, danach `/exit`.
+
+Aufräumen (im Terminal):
+
+```bash
+sed -i '/Servus/d' ~/.claude/CLAUDE.md
+```
+```bash
+rm /workspaces/claude-code-kurs/tag2/tag2-startcode/CLAUDE.local.md
+```
+
 ## Tag 2: Beispieltest (Datei tests/test_demo.py in tag3/startstand-tag3)
 
 ```python

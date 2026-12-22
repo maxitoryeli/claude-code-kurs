@@ -121,6 +121,8 @@ cat ~/.claude/CLAUDE.md
 
 ## Tag 2: Beispieltest (Datei tests/test_demo.py in tag3/startstand-tag3)
 
+Aus dem Browser kopieren, nicht aus dem Chat: Dort gehen die Einrückungen verloren.
+
 ```python
 # tests/test_demo.py
 # 1  Zwei Funktionen aus matching.py holen
@@ -145,17 +147,24 @@ Vor dem Umbau (die erste Zeile wechselt in den Ordner, die zweite legt das Profi
 ```bash
 cd /workspaces/claude-code-kurs/tag2/tag2-startcode
 cp -n profil_beispiel.md profil.md
-for a in anzeigen/*.txt; do python analyzer.py $a --profil profil.md; done > vorher.txt
+(for a in anzeigen/*.txt; do python analyzer.py $a --profil profil.md; done) > vorher.txt
 ```
 
 Nach dem Umbau:
 
 ```bash
-for a in anzeigen/*.txt; do python analyzer.py $a --profil profil.md; done > nachher.txt
+(for a in anzeigen/*.txt; do python analyzer.py $a --profil profil.md; done) > nachher.txt
 diff vorher.txt nachher.txt
 ```
 
-`diff` zeigt nichts: Vorher und nachher sind gleich. Nach dem Merge den neuen Stand holen und aufräumen:
+`diff` zeigt nichts: Vorher und nachher sind gleich. Zeigt es nur Zeile 1 mit Zeichen wie `]633;E`, ist das ein unsichtbares Zeichen von VS Code. Dann einmal entfernen und noch einmal vergleichen:
+
+```bash
+sed -i 's/\x1b\][^\x07]*\x07//g' vorher.txt nachher.txt
+diff vorher.txt nachher.txt
+```
+
+ Nach dem Merge den neuen Stand holen und aufräumen:
 
 ```bash
 git switch main && git pull

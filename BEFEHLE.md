@@ -155,6 +155,21 @@ for a in anzeigen/*.txt; do python analyzer.py $a --profil profil.md; done > nac
 diff vorher.txt nachher.txt
 ```
 
+`diff` zeigt nichts: Vorher und nachher sind gleich. Nach dem Merge den neuen Stand holen und aufräumen:
+
+```bash
+git switch main && git pull
+rm vorher.txt nachher.txt
+```
+
+## Tag 2: Bug-Jagd im Team
+
+```bash
+cd /workspaces/claude-code-kurs/tag2/team-bugjagd
+python -m pytest -q
+code matching.py
+```
+
 ## Tag 3
 
 Den Ordner `tag3` habt ihr schon in eurem Repository, ihr müsst nichts herunterladen. Nur den eigenen neuesten Stand holen und nachsehen:

@@ -294,6 +294,37 @@ Lege .claude/commands/vergleiche.md an. Der Befehl bekommt zwei Pfade zu Anzeige
 /vergleiche anzeigen/01_python_entwickler_leipzig.txt anzeigen/02_devops_muenchen.txt
 ```
 
+## Tag 3: Claude über MCP mit GitHub verbinden
+
+Bildschirmfreigabe ausschalten. Token holen auf https://github.com/settings/personal-access-tokens/new (Only select repositories: `claude-code-kurs`, Permissions: Issues auf Read and write).
+
+Dann im Terminal, jede Zeile einzeln. Beim ersten Befehl das Token einfügen und Enter drücken, es wird nicht angezeigt:
+
+```bash
+read -s -p "Token einfügen, dann Enter: " TOKEN
+```
+
+```bash
+claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer $TOKEN"
+```
+
+```bash
+clear
+claude mcp list
+```
+
+Hinter `github` muss `Connected` stehen. Dann `claude` starten, mit `/mcp` nachsehen und testen:
+
+```text
+Lege mit dem MCP-Server github in diesem Repository ein Issue mit dem Titel Hallo von MCP an.
+```
+
+Aufräumen (in Claude `/exit`, dann im Terminal) und das Token auf GitHub löschen:
+
+```bash
+claude mcp remove github
+```
+
 ## Tag 3: Issues abarbeiten (in Claude)
 
 ```text

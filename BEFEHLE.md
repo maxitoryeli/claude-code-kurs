@@ -659,8 +659,20 @@ Baue aus unserer Rangliste mit dem frontend-design Skill eine schöne Webseite, 
 Lege einen Ordner privat an und schließe ihn in der .gitignore aus.
 ```
 
+Den ganzen Text der Anzeige kopieren, in `privat/anzeige1.txt` einfügen und speichern. Aufräumen ist nicht nötig, nur der Jobtitel soll in der ersten Zeile stehen. So bis `anzeige5.txt`.
+
+```text
+/analysiere privat/anzeige1.txt
+```
+
 ```text
 Werte alle Anzeigen im Ordner privat mit dem Analyzer aus und erstelle eine Rangliste. Welche Skills werden am häufigsten verlangt?
+```
+
+Nachsehen, was das Programm nicht erkannt hat:
+
+```text
+Lies die Anzeigen im Ordner privat selbst und vergleiche sie mit dem Ergebnis vom Analyzer. Welche Skills hat er übersehen oder falsch eingeordnet? Ändere nichts.
 ```
 
 ## Tag 3: Projektidee aufschreiben (im Terminal)

@@ -23,16 +23,28 @@ cat .gitignore
 Schreibe ein Python-Skript analyzer.py. Es liest eine Stellenanzeige als Textdatei und eine Profildatei profil.md, findet Skills über eine Stichwortliste, berechnet die Passung in Prozent und gibt Stelle, Passung, erfüllte und fehlende Skills aus. Aufruf: python analyzer.py <anzeige.txt> --profil profil.md. Mach zuerst einen kurzen Plan.
 ```
 
-## Jeden Morgen: die Morgenroutine (ab Tag 2)
+## Jeden Morgen: Claude bringt alles auf den neuesten Stand (ab Tag 3)
 
-Vorher auf GitHub offene Pull Requests vom Vortag mergen (Pull requests, Merge pull request).
+Im Terminal:
 
-Fertige Blöcke für jeden Tag stehen weiter unten.
+```bash
+cd /workspaces/claude-code-kurs
+claude
+```
+
+In Claude:
+
+```text
+Bring mein Repository auf den Stand von heute. Prüfe zuerst mit git status, ob noch etwas nicht gespeichert ist. Zeig mir dann alle offenen Pull Requests in meinem eigenen Repository und sag mir zu jedem in einem Satz, was er ändert. Frag mich, bevor du etwas committest oder mergst. Gibt es einen Konflikt, erkläre ihn mir zuerst. Wechsle am Ende auf main und hole den neuesten Stand.
+```
+
+Kurz lesen, was Claude zeigt, dann erst Ja sagen. Ab Tag 4 danach noch das Material holen, der Auftrag steht unten beim jeweiligen Tag. Am Ende `/exit`.
+
+Klappt es über Claude nicht, geht es auch von Hand: auf GitHub offene Pull Requests mergen (Pull requests, Merge pull request), dann im Terminal:
 
 ```bash
 cd /workspaces/claude-code-kurs
 git switch main && git pull
-# Ab Tag 4 zusätzlich das Material des Tages holen (Block des Tages unten)
 ```
 
 ## Tag 2
@@ -181,13 +193,7 @@ code matching.py
 
 ## Tag 3
 
-Den Ordner `tag3` habt ihr schon in eurem Repository, ihr müsst nichts herunterladen. Nur den eigenen neuesten Stand holen und nachsehen:
-
-```bash
-cd /workspaces/claude-code-kurs
-git switch main && git pull
-ls
-```
+Den Ordner `tag3` habt ihr schon in eurem Repository, ihr müsst nichts herunterladen. Es reicht der Auftrag von oben (Jeden Morgen).
 
 ## Tag 3: In den Analyzer-Ordner und Claude starten
 
@@ -375,6 +381,14 @@ code notizen/projektidee.md
 
 ## Tag 4
 
+In Claude, nach dem Auftrag für jeden Morgen:
+
+```text
+Hole das Material für Tag 4. Führe dafür genau diesen Befehl aus und sag mir danach, ob alles auf GitHub angekommen ist: cd /workspaces/claude-code-kurs && curl -L https://github.com/maxitoryeli/claude-code-kurs/archive/main.tar.gz | tar xz --strip-components=1 claude-code-kurs-main/tag4 && cp -r tag4/startstand-tag4 analyzer && cp analyzer/profil_beispiel.md analyzer/profil.md && git add tag4 analyzer && git commit -m "Material Tag 4" && git push
+```
+
+Oder von Hand im Terminal:
+
 ```bash
 cd /workspaces/claude-code-kurs
 git switch main && git pull
@@ -387,6 +401,14 @@ git commit -m "Material Tag 4" && git push
 
 ## Tag 5
 
+In Claude, nach dem Auftrag für jeden Morgen:
+
+```text
+Hole das Material für Tag 5. Führe dafür genau diesen Befehl aus und sag mir danach, ob alles auf GitHub angekommen ist: cd /workspaces/claude-code-kurs && curl -L https://github.com/maxitoryeli/claude-code-kurs/archive/main.tar.gz | tar xz --strip-components=1 claude-code-kurs-main/tag5 && git add tag5 && git commit -m "Material Tag 5" && git push
+```
+
+Oder von Hand im Terminal:
+
 ```bash
 cd /workspaces/claude-code-kurs
 git switch main && git pull
@@ -396,6 +418,14 @@ git commit -m "Material Tag 5" && git push
 ```
 
 ## Tag 6
+
+In Claude, nach dem Auftrag für jeden Morgen:
+
+```text
+Hole das Material für Tag 6. Führe dafür genau diesen Befehl aus und sag mir danach, ob alles auf GitHub angekommen ist: cd /workspaces/claude-code-kurs && curl -L https://github.com/maxitoryeli/claude-code-kurs/archive/main.tar.gz | tar xz --strip-components=1 claude-code-kurs-main/tag6 && git add tag6 && git commit -m "Material Tag 6" && git push
+```
+
+Oder von Hand im Terminal:
 
 ```bash
 cd /workspaces/claude-code-kurs
@@ -407,6 +437,14 @@ git commit -m "Material Tag 6" && git push
 
 ## Tag 7
 
+In Claude, nach dem Auftrag für jeden Morgen:
+
+```text
+Hole das Material für Tag 7. Führe dafür genau diesen Befehl aus und sag mir danach, ob alles auf GitHub angekommen ist: cd /workspaces/claude-code-kurs && curl -L https://github.com/maxitoryeli/claude-code-kurs/archive/main.tar.gz | tar xz --strip-components=1 claude-code-kurs-main/tag7 && cp -r tag7/abschluss-vorlage abschluss && git add tag7 abschluss && git commit -m "Material Tag 7" && git push
+```
+
+Oder von Hand im Terminal:
+
 ```bash
 cd /workspaces/claude-code-kurs
 git switch main && git pull
@@ -417,6 +455,14 @@ git commit -m "Material Tag 7" && git push
 ```
 
 ## Tag 8
+
+In Claude, nach dem Auftrag für jeden Morgen:
+
+```text
+Hole das Material für Tag 8. Führe dafür genau diesen Befehl aus und sag mir danach, ob alles auf GitHub angekommen ist: cd /workspaces/claude-code-kurs && curl -L https://github.com/maxitoryeli/claude-code-kurs/archive/main.tar.gz | tar xz --strip-components=1 claude-code-kurs-main/tag8 && git add tag8 && git commit -m "Material Tag 8" && git push
+```
+
+Oder von Hand im Terminal:
 
 ```bash
 cd /workspaces/claude-code-kurs

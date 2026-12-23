@@ -252,6 +252,18 @@ In Claude:
 Ergänze oben in .claude/commands/tests.md eine Beschreibung: Startet die Tests und erklärt Fehler kurz.
 ```
 
+## Tag 3: Der eigene Befehl /pruefen (in Claude)
+
+```text
+Lege .claude/commands/pruefen.md an, mit der Beschreibung: Prüft meine Änderungen vor dem Abgeben. Der Auftrag darin: Sieh dir mit git status und git diff alle Änderungen an, die noch nicht committet sind. Nenne höchstens drei Probleme, das wichtigste zuerst, mit Datei und Zeile. Achte auf Fehler, fehlende Tests und Passwörter im Code. Ändere nichts, berichte nur.
+```
+
+Danach Claude neu starten. Benutzen, bevor ihr einen Pull Request abgebt:
+
+```text
+/pruefen
+```
+
 ## Tag 3: Ein Verbot in settings.json testen (im Terminal)
 
 ```bash

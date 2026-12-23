@@ -32,7 +32,13 @@ cd /workspaces/claude-code-kurs
 claude
 ```
 
-In Claude:
+Einmal einstellen, dass Claude immer nachfragt (in Claude, gilt ab dem nächsten Start, unten steht dann `manual mode on`):
+
+```text
+/config permissionMode=default
+```
+
+Dann der Auftrag für den Morgen:
 
 ```text
 Bring mein Repository auf den Stand von heute. Prüfe zuerst mit git status, ob noch etwas nicht gespeichert ist. Zeig mir dann alle offenen Pull Requests in meinem eigenen Repository und sag mir zu jedem in einem Satz, was er ändert. Frag mich, bevor du etwas committest oder mergst. Gibt es einen Konflikt, erkläre ihn mir zuerst. Wechsle am Ende auf main und hole den neuesten Stand.
@@ -202,12 +208,12 @@ cd /workspaces/claude-code-kurs/tag2/tag2-startcode
 claude
 ```
 
-Nur wer gestern nicht fertig wurde, nimmt diesen Ordner:
+Nur wer gestern nicht fertig wurde, holt sich **vorher** den fertigen Stand in den Ordner (das eigene Profil bleibt erhalten):
 
 ```bash
-cd /workspaces/claude-code-kurs/tag3/startstand-tag3
-cp profil_beispiel.md profil.md
-claude
+cp -r /workspaces/claude-code-kurs/tag3/startstand-tag3/. /workspaces/claude-code-kurs/tag2/tag2-startcode/
+cd /workspaces/claude-code-kurs/tag2/tag2-startcode
+cp -n profil_beispiel.md profil.md
 ```
 
 ## Tag 3: Plan Mode üben (in Claude)
@@ -474,9 +480,9 @@ Bei **Repository access** auf **Only select repositories** klicken und `claude-c
 read -s -p "Token einfügen, dann Enter: " TOKEN
 ```
 
-**Schritt 2:** Jetzt fragt das Terminal nach dem Token. **Nur hier** fügt ihr euer Token ein (Strg und V), dann Enter. Man sieht dabei nichts, das ist Absicht.
+**Schritt 2:** Jetzt fragt das Terminal nach dem Token. Kopiert zuerst euer Token auf der GitHub-Seite. **Nur hier** fügt ihr es ein (Strg und V), dann Enter. Man sieht dabei nichts, das ist Absicht.
 
-**Schritt 3:** Prüfen, ob es angekommen ist. Es erscheint die Anzahl der Zeichen, bei 0 oder über 180 noch einmal ab Schritt 1:
+**Schritt 3:** Prüfen, ob es angekommen ist. Es erscheint die Anzahl der Zeichen, bei einer Zahl unter 90 oder über 180 noch einmal ab Schritt 1:
 
 ```bash
 echo ${#TOKEN}

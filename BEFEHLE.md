@@ -308,6 +308,40 @@ Hineinschauen: links im Explorer tag2, tag2-startcode, .claude, commands aufklap
 code .claude/commands/pruefen.md
 ```
 
+## Tag 3: Der persönliche Befehl /einfach für alle Projekte (im Terminal)
+
+Die Schlange ~ steht für euren Benutzerordner. Dort gilt der Befehl in allen euren Projekten.
+
+```bash
+mkdir -p ~/.claude/commands
+```
+
+```bash
+echo "Erkläre deine letzte Antwort noch einmal ganz einfach, ohne Fachwörter und mit einem Beispiel aus dem Alltag." > ~/.claude/commands/einfach.md
+```
+
+```bash
+cd /workspaces/claude-code-kurs
+claude
+```
+
+In Claude ausprobieren, nacheinander:
+
+```text
+Was ist ein Repository?
+```
+
+```text
+/einfach
+```
+
+Zurück in den Analyzer-Ordner (vorher Claude mit /exit beenden):
+
+```bash
+cd /workspaces/claude-code-kurs/tag2/tag2-startcode
+claude
+```
+
 ## Tag 3: Ein Verbot in settings.json testen (im Terminal)
 
 ```bash
@@ -327,6 +361,26 @@ Danach das Verbot wieder entfernen (in Claude `/exit`, dann im Terminal):
 ```bash
 rm .claude/settings.json
 claude
+```
+
+## Tag 3: Ein Plugin ausprobieren (im Terminal)
+
+Installieren:
+
+```bash
+claude plugin install commit-commands@claude-plugins-official
+```
+
+Hineinschauen:
+
+```bash
+code ~/.claude/plugins/cache/claude-plugins-official/commit-commands/*/commands/commit.md
+```
+
+Wieder entfernen:
+
+```bash
+claude plugin uninstall commit-commands@claude-plugins-official
 ```
 
 ## Tag 3: Muss und Kann unterscheiden

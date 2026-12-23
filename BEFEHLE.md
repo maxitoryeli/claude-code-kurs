@@ -390,6 +390,25 @@ Lies profil.md.
 
 4. Danach wieder entfernen: **Rechtsklick genau auf die Datei settings.json** (in tag2, tag2-startcode, .claude), **Delete**, bestätigen. Nur diese Datei, nicht den Ordner. Dann Claude noch einmal neu starten.
 
+Das Beispiel von der Folie, nur zum Anschauen (allow = erlauben, ask = fragen, deny = verbieten):
+
+```json
+{
+  "language": "german",
+  "permissions": {
+    "allow": ["Bash(python -m pytest *)"],
+    "ask": ["Bash(git push *)"],
+    "deny": ["Read(./profil.md)"]
+  }
+}
+```
+
+So lasst ihr Claude eine Regel eintragen (danach immer nachlesen, was in der Datei steht):
+
+```text
+Trage in .claude/settings.json ein, dass du profil.md nicht lesen darfst.
+```
+
 ## Tag 3: Muss und Kann unterscheiden
 
 In Claude, im Plan Mode:

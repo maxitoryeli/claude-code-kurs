@@ -222,6 +222,18 @@ Der Analyzer soll zusätzlich anzeigen, welcher fehlende Skill in allen Anzeigen
 Was passiert, wenn zwei Skills gleich oft fehlen?
 ```
 
+## Tag 3: Vorlage für einen guten Planungsauftrag (in Claude, im Plan Mode)
+
+```text
+Der Analyzer soll auch Gehaltsangaben aus Anzeigen erkennen. Erstelle einen Plan. Welche Dateien sind betroffen, und welche Tests brauchst du? Welche Entscheidungen brauchst du noch von mir?
+```
+
+Den Plan beim Projekt aufheben:
+
+```text
+Speichere den Plan in plan.md.
+```
+
 ## Tag 3: Der eigene Befehl /tests (im Terminal, nicht in Claude)
 
 ```bash

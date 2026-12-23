@@ -340,10 +340,16 @@ code .claude/commands/pruefen.md
 
 ## Tag 3: Der persönliche Befehl /einfach für alle Projekte (in Claude)
 
-Die Schlange ~ steht für euren Benutzerordner. Dort gilt der Befehl in allen euren Projekten.
+Sagt Claude immer dazu, wo etwas gelten soll: "nur in diesem Projekt" oder "für alle meine Projekte".
 
 ```text
-Lege ~/.claude/commands/einfach.md an, mit der Beschreibung: Erklärt die letzte Antwort einfacher. Der Auftrag darin: Erkläre deine letzte Antwort noch einmal ganz einfach, ohne Fachwörter und mit einem Beispiel aus dem Alltag.
+Baue mir einen Befehl /einfach, der für alle meine Projekte gilt. Er soll deine letzte Antwort noch einmal ganz einfach erklären, ohne Fachwörter und mit einem Beispiel aus dem Alltag.
+```
+
+Nachsehen, wo er liegt. Die Schlange ~ oder /home am Anfang heißt: im Benutzerordner. Ob dahinter commands oder skills steht, ist egal.
+
+```text
+Wo hast du /einfach gespeichert? Nenne mir nur den Pfad.
 ```
 
 Claude mit `/exit` beenden und in einem anderen Ordner starten:
@@ -369,6 +375,54 @@ Zurück in den Analyzer-Ordner (vorher Claude mit `/exit` beenden):
 cd /workspaces/claude-code-kurs/tag2/tag2-startcode
 claude
 ```
+
+## Tag 3: So sieht ein guter Befehl oder Skill aus (zum Abgucken)
+
+**Als Befehl:** eine einzelne Datei, zum Beispiel `.claude/commands/protokoll.md`. Aufruf: `/protokoll notizen.txt`
+
+```text
+---
+description: Macht aus Stichworten ein Protokoll
+argument-hint: [datei-mit-stichworten]
+---
+
+Lies $ARGUMENTS und mache daraus ein Protokoll.
+
+Achte darauf:
+- Entscheidungen und Aufgaben getrennt auflisten
+- Bei jeder Aufgabe: wer und bis wann
+
+Ergebnis: höchstens eine Seite, in einfachen Sätzen.
+
+Erfinde nichts dazu. Fehlt etwas, schreibe "offen".
+```
+
+**Als Skill:** ein eigener Ordner, weil eine Vorlage dazugehört. Aufruf: `/angebot Kunde Müller, 3 Tage Schulung`
+
+```text
+.claude/skills/angebot/
+  SKILL.md       der Auftrag
+  vorlage.md     eure Vorlage
+```
+
+In der SKILL.md steht:
+
+```text
+---
+name: angebot
+description: Schreibt ein Angebot nach unserer Vorlage. Nutzen, wenn ein Angebot erstellt werden soll.
+---
+
+Schreibe ein Angebot für: $ARGUMENTS
+
+1. Lies zuerst vorlage.md in diesem Ordner.
+2. Übernimm Aufbau und Ton genau so.
+3. Speichere das Ergebnis als angebot.md.
+
+Fehlt ein Preis oder ein Datum, frage nach. Erfinde nichts.
+```
+
+Merksatz: Was soll Claude tun? Worauf soll es achten? Wie soll das Ergebnis aussehen? Was darf es nicht tun?
 
 ## Tag 3: Ein Verbot in settings.json testen
 

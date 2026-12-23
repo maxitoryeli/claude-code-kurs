@@ -272,22 +272,36 @@ Eine frühere Unterhaltung wieder öffnen:
 /resume
 ```
 
-## Tag 3: Der eigene Befehl /tests (im Terminal, nicht in Claude)
+## Tag 3: Der eigene Befehl /tests (von Hand geschrieben)
 
-```bash
-mkdir -p .claude/commands
-echo "Führe python -m pytest -q aus und fasse rote Tests in zwei Sätzen zusammen." > .claude/commands/tests.md
-claude
+1. Links im Explorer mit der rechten Maustaste auf `tag2-startcode` klicken und **New File...** wählen.
+2. Diesen Namen eintippen und Enter drücken:
+
+```text
+.claude/commands/tests.md
 ```
 
-In Claude:
+3. Das in die Datei schreiben und mit Strg und S speichern:
+
+```text
+---
+description: Startet die Tests und erklärt Fehler kurz
+---
+
+Führe python -m pytest -q aus und fasse rote Tests in zwei Sätzen zusammen.
+```
+
+4. Claude mit `/exit` beenden, mit `claude` neu starten und ausprobieren:
 
 ```text
 /tests
 ```
 
-```text
-Ergänze oben in .claude/commands/tests.md eine Beschreibung: Startet die Tests und erklärt Fehler kurz.
+Wer lieber im Terminal arbeitet, legt den Befehl mit diesen zwei Zeilen an, nur ohne Beschreibung (nicht zusätzlich, das überschreibt die Datei):
+
+```bash
+mkdir -p .claude/commands
+echo "Führe python -m pytest -q aus und fasse rote Tests in zwei Sätzen zusammen." > .claude/commands/tests.md
 ```
 
 ## Tag 3: Der eigene Befehl /pruefen (in Claude)
@@ -308,17 +322,15 @@ Hineinschauen: links im Explorer tag2, tag2-startcode, .claude, commands aufklap
 code .claude/commands/pruefen.md
 ```
 
-## Tag 3: Der persönliche Befehl /einfach für alle Projekte (im Terminal)
+## Tag 3: Der persönliche Befehl /einfach für alle Projekte (in Claude)
 
 Die Schlange ~ steht für euren Benutzerordner. Dort gilt der Befehl in allen euren Projekten.
 
-```bash
-mkdir -p ~/.claude/commands
+```text
+Lege ~/.claude/commands/einfach.md an, mit der Beschreibung: Erklärt die letzte Antwort einfacher. Der Auftrag darin: Erkläre deine letzte Antwort noch einmal ganz einfach, ohne Fachwörter und mit einem Beispiel aus dem Alltag.
 ```
 
-```bash
-echo "Erkläre deine letzte Antwort noch einmal ganz einfach, ohne Fachwörter und mit einem Beispiel aus dem Alltag." > ~/.claude/commands/einfach.md
-```
+Claude mit `/exit` beenden und in einem anderen Ordner starten:
 
 ```bash
 cd /workspaces/claude-code-kurs
@@ -335,33 +347,38 @@ Was ist ein Repository?
 /einfach
 ```
 
-Zurück in den Analyzer-Ordner (vorher Claude mit /exit beenden):
+Zurück in den Analyzer-Ordner (vorher Claude mit `/exit` beenden):
 
 ```bash
 cd /workspaces/claude-code-kurs/tag2/tag2-startcode
 claude
 ```
 
-## Tag 3: Ein Verbot in settings.json testen (im Terminal)
+## Tag 3: Ein Verbot in settings.json testen
 
-```bash
-mkdir -p .claude
-echo '{"permissions": {"deny": ["Read(./profil.md)"]}}' > .claude/settings.json
-claude
+1. Links im Explorer mit der rechten Maustaste auf `tag2-startcode` klicken, **New File...** wählen, diesen Namen eintippen und Enter drücken:
+
+```text
+.claude/settings.json
 ```
 
-In Claude:
+2. Das in die Datei kopieren und mit Strg und S speichern:
+
+```json
+{
+  "permissions": {
+    "deny": ["Read(./profil.md)"]
+  }
+}
+```
+
+3. Claude neu starten (`/exit`, dann `claude`) und testen:
 
 ```text
 Lies profil.md.
 ```
 
-Danach das Verbot wieder entfernen (in Claude `/exit`, dann im Terminal):
-
-```bash
-rm .claude/settings.json
-claude
-```
+4. Danach wieder entfernen: rechte Maustaste auf `settings.json`, **Delete**, bestätigen. Dann Claude noch einmal neu starten.
 
 ## Tag 3: Ein Plugin ausprobieren (im Terminal)
 

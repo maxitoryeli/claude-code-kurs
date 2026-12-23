@@ -274,11 +274,16 @@ Eine frühere Unterhaltung wieder öffnen:
 
 ## Tag 3: Der eigene Befehl /tests (von Hand geschrieben)
 
-1. Links im Explorer mit der rechten Maustaste auf `tag2-startcode` klicken und **New File...** wählen.
-2. Diesen Namen eintippen und Enter drücken:
+1. Claude mit `/exit` beenden. Dann im Terminal den Ordner für eigene Befehle anlegen (vor dem $ steht tag2-startcode):
+
+```bash
+mkdir -p .claude/commands
+```
+
+2. Links im Explorer aufklappen: tag2, tag2-startcode, .claude. **Rechtsklick genau auf den Ordner commands**, dann **New File...**, diesen Namen eintippen und Enter drücken:
 
 ```text
-.claude/commands/tests.md
+tests.md
 ```
 
 3. Das in die Datei schreiben und mit Strg und S speichern:
@@ -291,16 +296,21 @@ description: Startet die Tests und erklärt Fehler kurz
 Führe python -m pytest -q aus und fasse rote Tests in zwei Sätzen zusammen.
 ```
 
-4. Claude mit `/exit` beenden, mit `claude` neu starten und ausprobieren:
+4. Claude wieder starten:
+
+```bash
+claude
+```
+
+5. In Claude ausprobieren:
 
 ```text
 /tests
 ```
 
-Wer lieber im Terminal arbeitet, legt den Befehl mit diesen zwei Zeilen an, nur ohne Beschreibung (nicht zusätzlich, das überschreibt die Datei):
+Wer lieber nur im Terminal arbeitet, ersetzt Schritt 2 und 3 durch diese Zeile (dann ohne Beschreibung):
 
 ```bash
-mkdir -p .claude/commands
 echo "Führe python -m pytest -q aus und fasse rote Tests in zwei Sätzen zusammen." > .claude/commands/tests.md
 ```
 
@@ -356,7 +366,7 @@ claude
 
 ## Tag 3: Ein Verbot in settings.json testen
 
-1. Links im Explorer mit der rechten Maustaste auf `tag2-startcode` klicken, **New File...** wählen, diesen Namen eintippen und Enter drücken:
+1. Links im Explorer: **Rechtsklick genau auf den Ordner tag2-startcode** (er liegt in tag2), dann **New File...**, diesen Namen eintippen und Enter drücken:
 
 ```text
 .claude/settings.json
@@ -372,33 +382,13 @@ claude
 }
 ```
 
-3. Claude neu starten (`/exit`, dann `claude`) und testen:
+3. Claude neu starten (`/exit`, dann `claude`). Mit `/permissions` im Reiter Deny nachsehen, ob die Regel da ist. Dann testen:
 
 ```text
 Lies profil.md.
 ```
 
-4. Danach wieder entfernen: rechte Maustaste auf `settings.json`, **Delete**, bestätigen. Dann Claude noch einmal neu starten.
-
-## Tag 3: Ein Plugin ausprobieren (im Terminal)
-
-Installieren:
-
-```bash
-claude plugin install commit-commands@claude-plugins-official
-```
-
-Hineinschauen:
-
-```bash
-code ~/.claude/plugins/cache/claude-plugins-official/commit-commands/*/commands/commit.md
-```
-
-Wieder entfernen:
-
-```bash
-claude plugin uninstall commit-commands@claude-plugins-official
-```
+4. Danach wieder entfernen: **Rechtsklick genau auf die Datei settings.json** (in tag2, tag2-startcode, .claude), **Delete**, bestätigen. Nur diese Datei, nicht den Ordner. Dann Claude noch einmal neu starten.
 
 ## Tag 3: Muss und Kann unterscheiden
 
@@ -498,6 +488,26 @@ Arbeite das Issue Ausgabe als Tabelle ab: neuer Branch, erst Plan, dann Code, Te
 
 ```text
 Arbeite das Issue Mehrere Anzeigen auf einmal ab: neuer Branch, erst Plan, dann Code, Tests, Pull Request mit Closes und der Issue-Nummer.
+```
+
+## Tag 3: Ein Plugin ausprobieren (im Terminal)
+
+Installieren:
+
+```bash
+claude plugin install commit-commands@claude-plugins-official
+```
+
+Hineinschauen:
+
+```bash
+code ~/.claude/plugins/cache/claude-plugins-official/commit-commands/*/commands/commit.md
+```
+
+Wieder entfernen:
+
+```bash
+claude plugin uninstall commit-commands@claude-plugins-official
 ```
 
 ## Tag 3: Echte Stellenanzeigen im Team (in Claude)

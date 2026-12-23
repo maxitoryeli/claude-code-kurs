@@ -675,13 +675,17 @@ Nachsehen, was das Programm nicht erkannt hat:
 Lies die Anzeigen im Ordner privat selbst und vergleiche sie mit dem Ergebnis vom Analyzer. Welche Skills hat er übersehen oder falsch eingeordnet? Ändere nichts.
 ```
 
-## Tag 3: Projektidee aufschreiben (im Terminal)
+## Tag 3: Eure Idee fürs Abschlussprojekt (ohne Terminal)
 
-```bash
-cd /workspaces/claude-code-kurs
-mkdir -p notizen
-code notizen/projektidee.md
-```
+Fünf Sätze in eine eigene Datei schreiben. Word, PDF oder Text, das ist egal:
+
+1. Welches Problem löst euer Tool?
+2. Für wen ist es gedacht?
+3. Was gibt man ein, was kommt heraus?
+4. Welche Claude-Code-Techniken nutzt ihr?
+5. Was ist die kleinste Version, die schon nützt?
+
+Die Datei bis 16:40 Uhr im Datenaustausch in den eigenen Ordner hochladen. Kurz vor Schluss stellt ihr eure Idee in einer Minute vor.
 
 ## Tag 4
 

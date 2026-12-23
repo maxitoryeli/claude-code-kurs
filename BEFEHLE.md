@@ -302,6 +302,12 @@ Danach Claude neu starten. Benutzen, bevor ihr einen Pull Request abgebt:
 /pruefen
 ```
 
+Hineinschauen: links im Explorer tag2, tag2-startcode, .claude, commands aufklappen und die Datei anklicken. Oder im Terminal:
+
+```bash
+code .claude/commands/pruefen.md
+```
+
 ## Tag 3: Ein Verbot in settings.json testen (im Terminal)
 
 ```bash

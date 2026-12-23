@@ -409,6 +409,18 @@ So lasst ihr Claude eine Regel eintragen (danach immer nachlesen, was in der Dat
 Trage in .claude/settings.json ein, dass du profil.md nicht lesen darfst.
 ```
 
+## Tag 3: Was will ich, und wohin gehört es?
+
+| Was will ich? | Nur in diesem Projekt | Überall, für alle meine Projekte |
+|---|---|---|
+| Einen Wunsch, der immer gilt | `CLAUDE.md` | `~/.claude/CLAUDE.md` |
+| Einen Auftrag, der oft wiederkommt | `.claude/commands/name.md` | `~/.claude/commands/name.md` |
+| Dasselbe, aber mit Vorlage | `.claude/skills/name/SKILL.md` | `~/.claude/skills/name/SKILL.md` |
+| Erlauben, fragen oder verbieten | `.claude/settings.json` | `~/.claude/settings.json` |
+| Etwas Fertiges von anderen | In Claude `/plugin` eingeben | In Claude `/plugin` eingeben |
+
+Nur ein einziges Mal? Dann einfach in den Chat schreiben.
+
 ## Tag 3: Muss und Kann unterscheiden
 
 In Claude, im Plan Mode:
@@ -450,9 +462,13 @@ Lege .claude/commands/vergleiche.md an. Der Befehl bekommt zwei Pfade zu Anzeige
 
 ## Tag 3: Claude über MCP mit GitHub verbinden
 
-Bildschirmfreigabe ausschalten. Token holen auf https://github.com/settings/personal-access-tokens/new (Only select repositories: `claude-code-kurs`, Permissions: Issues auf Read and write).
+Bildschirmfreigabe ausschalten. Dann das Token holen, mit diesem Link ist das meiste schon ausgefüllt:
 
-**Schritt 1:** Im Terminal diesen Befehl kopieren und Enter drücken:
+https://github.com/settings/personal-access-tokens/new?name=mcp-test&expires_in=1&issues=write
+
+Bei **Repository access** auf **Only select repositories** klicken und `claude-code-kurs` auswählen. Kurz prüfen, ob bei Permissions **Issues** mit **Read and write** steht. Dann **Generate token** klicken und die Seite offen lassen.
+
+**Schritt 1:** Zuerst Claude mit `/exit` beenden, die Zeile beginnt dann mit `$`. Jetzt im Terminal diesen Befehl kopieren und Enter drücken:
 
 ```bash
 read -s -p "Token einfügen, dann Enter: " TOKEN
@@ -460,7 +476,7 @@ read -s -p "Token einfügen, dann Enter: " TOKEN
 
 **Schritt 2:** Jetzt fragt das Terminal nach dem Token. **Nur hier** fügt ihr euer Token ein (Strg und V), dann Enter. Man sieht dabei nichts, das ist Absicht.
 
-**Schritt 3:** Prüfen, ob es angekommen ist. Es erscheint die Anzahl der Zeichen, bei 0 noch einmal ab Schritt 1:
+**Schritt 3:** Prüfen, ob es angekommen ist. Es erscheint die Anzahl der Zeichen, bei 0 oder über 180 noch einmal ab Schritt 1:
 
 ```bash
 echo ${#TOKEN}
@@ -479,7 +495,7 @@ clear
 claude mcp list
 ```
 
-Hinter `github` muss `Connected` stehen. Dann `claude` starten, mit `/mcp` nachsehen und testen:
+Hinter `github` muss `Connected` stehen. Steht dort `Failed to connect`, liegt es fast immer am Token. Dann `claude` starten, mit `/mcp` nachsehen und testen:
 
 ```text
 Lege mit dem MCP-Server github in diesem Repository ein Issue mit dem Titel Hallo von MCP an.
@@ -539,6 +555,22 @@ Wieder entfernen:
 
 ```bash
 claude plugin uninstall commit-commands@claude-plugins-official
+```
+
+Nach weiteren Plugins stöbern (in Claude, Reiter Discover):
+
+```text
+/plugin
+```
+
+Zusatz für Schnelle: Oberflächen, die gut aussehen. Im Terminal installieren, dann Claude neu starten:
+
+```bash
+claude plugin install frontend-design@claude-plugins-official
+```
+
+```text
+Baue aus unserer Rangliste mit dem frontend-design Skill eine schöne Webseite, nur eine HTML-Datei, im Ordner privat.
 ```
 
 ## Tag 3: Echte Stellenanzeigen im Team (in Claude)

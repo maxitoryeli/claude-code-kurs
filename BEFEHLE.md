@@ -567,6 +567,26 @@ Aufräumen (in Claude `/exit`, dann im Terminal) und das Token auf GitHub lösch
 claude mcp remove github
 ```
 
+## Tag 3: Einen MCP-Server für euer eigenes Programm finden
+
+1. Im Verzeichnis schauen, dort stehen geprüfte Connectoren: https://claude.ai/directory
+2. Nicht dabei? Bei Google suchen: Name vom Programm und `MCP server`, zum Beispiel `Todoist MCP server`. Nur die Seite vom Hersteller nehmen.
+3. In der Anleitung die Adresse suchen. Sie endet oft auf `/mcp`.
+
+**In der Claude App:** bei den Connectoren `Add custom connector` wählen und die Adresse einfügen.
+
+**In Claude Code:** im Terminal, hier am Beispiel Todoist:
+
+```bash
+claude mcp add --transport http todoist https://ai.todoist.net/mcp
+```
+
+Danach `claude` starten, `/mcp` eingeben, den Server auswählen und anmelden. Wieder entfernen:
+
+```bash
+claude mcp remove todoist
+```
+
 ## Tag 3: Issues abarbeiten (in Claude)
 
 ```text

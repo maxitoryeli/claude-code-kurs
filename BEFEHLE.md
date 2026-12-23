@@ -234,6 +234,44 @@ Den Plan beim Projekt aufheben:
 Speichere den Plan in plan.md.
 ```
 
+Nach /clear mit dem Plan weitermachen:
+
+```text
+Lies plan.md und mach mit Schritt 3 weiter.
+```
+
+## Tag 3: Gespeicherte Pläne ansehen (im Terminal)
+
+Claude Code löscht diese Dateien nach 30 Tagen von selbst. Wichtige Pläne deshalb als plan.md im Projekt speichern.
+
+```bash
+ls ~/.claude/plans
+```
+
+```bash
+cat ~/.claude/plans/*.md
+```
+
+## Tag 3: Eingebaute Befehle ausprobieren (in Claude)
+
+Eine Zwischenfrage stellen, ohne dass sie im Gespräch landet:
+
+```text
+/btw Was ist der Unterschied zwischen einem Commit und einem Pull Request?
+```
+
+Verbrauch ansehen:
+
+```text
+/usage
+```
+
+Eine frühere Unterhaltung wieder öffnen:
+
+```text
+/resume
+```
+
 ## Tag 3: Der eigene Befehl /tests (im Terminal, nicht in Claude)
 
 ```bash

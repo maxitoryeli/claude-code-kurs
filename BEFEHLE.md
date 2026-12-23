@@ -452,15 +452,27 @@ Lege .claude/commands/vergleiche.md an. Der Befehl bekommt zwei Pfade zu Anzeige
 
 Bildschirmfreigabe ausschalten. Token holen auf https://github.com/settings/personal-access-tokens/new (Only select repositories: `claude-code-kurs`, Permissions: Issues auf Read and write).
 
-Dann im Terminal, jede Zeile einzeln. Beim ersten Befehl das Token einfügen und Enter drücken, es wird nicht angezeigt:
+**Schritt 1:** Im Terminal diesen Befehl kopieren und Enter drücken:
 
 ```bash
 read -s -p "Token einfügen, dann Enter: " TOKEN
 ```
 
+**Schritt 2:** Jetzt fragt das Terminal nach dem Token. **Nur hier** fügt ihr euer Token ein (Strg und V), dann Enter. Man sieht dabei nichts, das ist Absicht.
+
+**Schritt 3:** Prüfen, ob es angekommen ist. Es erscheint die Anzahl der Zeichen, bei 0 noch einmal ab Schritt 1:
+
+```bash
+echo ${#TOKEN}
+```
+
+**Schritt 4:** Diese Zeile genau so kopieren. `$TOKEN` **nicht ersetzen**, das Terminal setzt euer Token selbst ein:
+
 ```bash
 claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer $TOKEN"
 ```
+
+**Schritt 5:** Aufräumen und nachsehen:
 
 ```bash
 clear
